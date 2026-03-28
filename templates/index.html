@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeoNews – The Future of News</title>
+  <meta name="description" content="NeoNews – A futuristic, AI-powered news aggregator with real-time headlines across Technology, Sports, Business, Health, and more." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <!-- ══════════════════ BACKGROUND ORBS ══════════════════ -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ══════════════════ HEADER ══════════════════ -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <!-- Logo -->
+      <a href="/" class="logo" id="logo-link">
+        <div class="logo-icon">
+          <i class="fa-solid fa-rss"></i>
+        </div>
+        <span class="logo-text">Neo<span class="logo-accent">News</span></span>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="search-wrapper" id="search-wrapper">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Search topics, headlines…"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Search news"
+        />
+        <button class="search-btn" id="search-btn" aria-label="Submit search">
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <div class="search-glow"></div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle light/dark mode">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+        <button class="bookmark-btn" id="bookmark-nav-btn" aria-label="View bookmarks" title="Saved Articles">
+          <i class="fa-solid fa-bookmark"></i>
+          <span class="bookmark-badge" id="bookmark-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════ HERO ══════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">
+        <span class="live-dot"></span> Live Headlines
+      </p>
+      <h1 class="hero-title">
+        Stay Ahead with<br />
+        <span class="gradient-text">Intelligent News</span>
+      </h1>
+      <p class="hero-sub">Real-time articles across tech, business, sports &amp; more — curated just for you.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ MAIN CONTENT ══════════════════ -->
+  <main class="main-container">
+
+    <!-- Category Tabs -->
+    <nav class="categories" id="categories" aria-label="News categories">
+      <button class="cat-btn active" data-category="technology" id="cat-technology">
+        <i class="fa-solid fa-microchip"></i> Technology
+      </button>
+      <button class="cat-btn" data-category="business" id="cat-business">
+        <i class="fa-solid fa-briefcase"></i> Business
+      </button>
+      <button class="cat-btn" data-category="sports" id="cat-sports">
+        <i class="fa-solid fa-futbol"></i> Sports
+      </button>
+      <button class="cat-btn" data-category="health" id="cat-health">
+        <i class="fa-solid fa-heart-pulse"></i> Health
+      </button>
+      <button class="cat-btn" data-category="science" id="cat-science">
+        <i class="fa-solid fa-flask"></i> Science
+      </button>
+      <button class="cat-btn" data-category="entertainment" id="cat-entertainment">
+        <i class="fa-solid fa-clapperboard"></i> Entertainment
+      </button>
+      <button class="cat-btn" data-category="general" id="cat-general">
+        <i class="fa-solid fa-globe"></i> General
+      </button>
+    </nav>
+
+    <!-- Section Label -->
+    <div class="section-header" id="section-header">
+      <h2 class="section-title" id="section-title">
+        <i class="fa-solid fa-fire-flame-curved" id="section-icon"></i>
+        <span id="section-label-text">Top Technology</span>
+      </h2>
+      <div class="results-count" id="results-count"></div>
+    </div>
+
+    <!-- ── Loading State ── -->
+    <div class="loading-state" id="loading-state" hidden>
+      <div class="loader-grid">
+        <div class="skeleton-card" aria-hidden="true"><div class="sk-img"></div><div class="sk-lines"><div class="sk-line sk-wide"></div><div class="sk-line sk-narrow"></div><div class="sk-line sk-med"></div></div></div>
+        <div class="skeleton-card" aria-hidden="true"><div class="sk-img"></div><div class="sk-lines"><div class="sk-line sk-wide"></div><div class="sk-line sk-narrow"></div><div class="sk-line sk-med"></div></div></div>
+        <div class="skeleton-card" aria-hidden="true"><div class="sk-img"></div><div class="sk-lines"><div class="sk-line sk-wide"></div><div class="sk-line sk-narrow"></div><div class="sk-line sk-med"></div></div></div>
+        <div class="skeleton-card" aria-hidden="true"><div class="sk-img"></div><div class="sk-lines"><div class="sk-line sk-wide"></div><div class="sk-line sk-narrow"></div><div class="sk-line sk-med"></div></div></div>
+        <div class="skeleton-card" aria-hidden="true"><div class="sk-img"></div><div class="sk-lines"><div class="sk-line sk-wide"></div><div class="sk-line sk-narrow"></div><div class="sk-line sk-med"></div></div></div>
+        <div class="skeleton-card" aria-hidden="true"><div class="sk-img"></div><div class="sk-lines"><div class="sk-line sk-wide"></div><div class="sk-line sk-narrow"></div><div class="sk-line sk-med"></div></div></div>
+      </div>
+    </div>
+
+    <!-- ── Error State ── -->
+    <div class="error-state" id="error-state" hidden>
+      <div class="error-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <h3 class="error-title">Oops! Something went wrong</h3>
+      <p class="error-msg" id="error-msg">Unable to fetch news. Please try again.</p>
+      <button class="retry-btn" id="retry-btn">
+        <i class="fa-solid fa-rotate-right"></i> Retry
+      </button>
+    </div>
+
+    <!-- ── Empty State ── -->
+    <div class="empty-state" id="empty-state" hidden>
+      <div class="empty-icon"><i class="fa-solid fa-newspaper"></i></div>
+      <h3 class="empty-title">No Articles Found</h3>
+      <p class="empty-msg" id="empty-msg">Try a different keyword or category.</p>
+    </div>
+
+    <!-- ── News Grid ── -->
+    <div class="news-grid" id="news-grid" role="list" aria-label="News articles"></div>
+
+    <!-- ── Load More ── -->
+    <div class="load-more-wrapper" id="load-more-wrapper" hidden>
+      <button class="load-more-btn" id="load-more-btn">
+        <i class="fa-solid fa-chevron-down"></i> Load More Articles
+      </button>
+    </div>
+
+  </main>
+
+  <!-- ══════════════════ BOOKMARKS PANEL ══════════════════ -->
+  <aside class="bookmarks-panel" id="bookmarks-panel" aria-label="Saved bookmarks" aria-hidden="true">
+    <div class="panel-header">
+      <h2 class="panel-title"><i class="fa-solid fa-bookmark"></i> Saved Articles</h2>
+      <button class="panel-close" id="panel-close" aria-label="Close bookmarks panel">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="panel-body" id="panel-body">
+      <div class="panel-empty" id="panel-empty">
+        <i class="fa-regular fa-bookmark"></i>
+        <p>No saved articles yet.<br/>Bookmark articles to read later!</p>
+      </div>
+      <ul class="bookmark-list" id="bookmark-list"></ul>
+    </div>
+    <div class="panel-footer" id="panel-footer" hidden>
+      <button class="clear-bookmarks-btn" id="clear-bookmarks-btn">
+        <i class="fa-solid fa-trash"></i> Clear All
+      </button>
+    </div>
+  </aside>
+  <div class="panel-overlay" id="panel-overlay" aria-hidden="true"></div>
+
+  <!-- ══════════════════ BACK TO TOP ══════════════════ -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+    <i class="fa-solid fa-chevron-up"></i>
+  </button>
+
+  <!-- ══════════════════ TOAST ══════════════════ -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- ══════════════════ FOOTER ══════════════════ -->
+  <footer class="footer">
+    <p class="footer-text">© 2026 <span class="footer-brand">NeoNews</span> · Powered by <a href="https://newsapi.org" target="_blank" rel="noopener" class="footer-link">NewsAPI.org</a></p>
+  </footer>
+
+  <!-- Script -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
